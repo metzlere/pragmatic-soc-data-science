@@ -1,0 +1,20 @@
+analytic:
+  name: analytic_name
+  version: 0.1.0
+
+inputs:
+  source_table: source.table_name
+  baseline_window_days: 30
+  detection_window_days: 1
+
+filters:
+  exclude_subnets: []
+  exclude_hostnames: []
+
+detection:
+  score_threshold: 0.83
+  min_event_count: 100
+
+output:
+  destination: alerts.analytic_name
+  alert_volume_cap: 50

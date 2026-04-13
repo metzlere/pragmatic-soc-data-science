@@ -1,0 +1,37 @@
+analytic:
+  name: dns_tunneling_v1
+  version: 1.0.0
+
+inputs:
+  source_table: dns.queries
+  resolvers:
+    - 10.10.0.10
+    - 10.10.0.11
+    - 10.20.0.10
+    - 10.20.0.11
+  baseline_window_days: 30
+  detection_window_days: 1
+
+filters:
+  exclude_subnets:
+    - 10.99.0.0/16   # lab
+    - 10.55.0.0/16   # red team segment
+  exclude_hostnames: []
+  parent_domain_allowlist_topN: 10000
+  parent_domain_allowlist_static:
+    - corp-dlp-agent.example.com
+    - threat-intel-vendor.example.net
+
+detection:
+  score_threshold: 0.83
+  min_event_count: 100
+  feature_weights:
+    query_count_zscore: 0.25
+    unique_subdomain_count_zscore: 0.20
+    mean_subdomain_entropy: 0.25
+    nxdomain_ratio: 0.20
+    unusual_record_type_share: 0.10
+
+output:
+  destination: alerts.dns_tunneling_v1
+  alert_volume_cap: 50
